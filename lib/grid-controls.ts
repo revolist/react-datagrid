@@ -20,7 +20,9 @@ export function GridControlsProvider({ children }: { children?: ReactNode }) {
   const [grid, setGrid] = useState<HTMLRevoGridElement | null>(null);
   const host = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (host.current) return observeScopedGrid(host.current, setGrid);
+    if (host.current) {
+      return observeScopedGrid(host.current, setGrid);
+    }
   }, []);
   return createElement(
     GridContext.Provider,
@@ -48,8 +50,9 @@ export function GridControl({
   const current = grid === undefined ? scope : grid;
   const host = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (host.current && current)
+    if (host.current && current) {
       return mountGridControl(host.current, current, mount);
+    }
   }, [current, mount]);
   return createElement("div", { ref: host });
 }
