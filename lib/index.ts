@@ -21,3 +21,5 @@ export {
 export { Editor } from './editor';
 
 export { useTemplates, type ReactTemplateOwner } from './component-template';
+
+export { GridControlsProvider, GridControl, useGridControls } from './grid-controls';

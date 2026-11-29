@@ -547,3 +547,23 @@ MIT
 
 See [component templates](./component-templates.md) for framework components in
 cells, master details, Kanban cards and Gantt labels. Existing template APIs remain supported.
+
+### Custom grid controls
+
+`GridControlsProvider` supplies its ready grid to descendant components. `useGridControls()` returns the current grid or `null` while it is unavailable. Use an effect to subscribe to events and remove listeners when the grid changes.
+
+```tsx
+import { GridControlsProvider, RevoGrid, useGridControls } from '@revolist/react-datagrid';
+
+function MyControl() {
+  const grid = useGridControls();
+  return <button disabled={!grid}>My control</button>;
+}
+
+<GridControlsProvider>
+  <MyControl />
+  <RevoGrid columns={columns} source={rows} />
+</GridControlsProvider>
+```
+
+Use `GridControl` with a `GridControlMount` callback when mounting an imperative control. Each provider owns one grid, and nested providers are independent.
