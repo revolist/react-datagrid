@@ -35,7 +35,8 @@ jobs:
           npm pack --pack-destination "$RUNNER_TEMP"
       - name: Install local test dependencies
         run: |
-          npm install --no-save --package-lock=false --ignore-scripts happy-dom@20.14.6
+          npm install --prefix "$RUNNER_TEMP/scope-tools" --ignore-scripts --no-audit --no-fund happy-dom@20.14.6
+          ln -s "$RUNNER_TEMP/scope-tools/node_modules/happy-dom" node_modules/happy-dom
           rm -rf node_modules/@revolist/revogrid
           mkdir -p node_modules/@revolist/revogrid
           tar -xzf "$RUNNER_TEMP"/revolist-revogrid-*.tgz --strip-components=1 -C node_modules/@revolist/revogrid
