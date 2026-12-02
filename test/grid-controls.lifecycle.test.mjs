@@ -1,23 +1,22 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
-import { installDom, until } from "./scope-dom.mjs";
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { installDom, until } from './scope-dom.mjs';
 
 const window = installDom();
-const { createElement: h, StrictMode, act } = await import("react");
-const { createRoot } = await import("react-dom/client");
-const { GridControlsProvider, GridControl, useGridControls } = await import(
-  "../dist/react-datagrid.js"
-);
+const { createElement: h, StrictMode, act } = await import('react');
+const { createRoot } = await import('react-dom/client');
+const { GridControlsProvider, GridControl, useGridControls } =
+  await import('../dist/react-datagrid.js');
 
-test("scope lifecycle, nested ownership and explicit overrides", async () => {
-  const host = document.createElement("div");
+test('scope lifecycle, nested ownership and explicit overrides', async () => {
+  const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
   const mounts = [];
   const releases = [];
   const mount = (target, grid, signal) => {
     mounts.push(grid);
-    target.append(document.createElement("revo-grid"));
+    target.append(document.createElement('revo-grid'));
     return () => {
       assert.equal(signal.aborted, true);
       releases.push(grid);
@@ -38,14 +37,14 @@ test("scope lifecycle, nested ownership and explicit overrides", async () => {
           h(
             GridControlsProvider,
             null,
-            h(Probe, { id: "outer" }),
+            h(Probe, { id: 'outer' }),
             h(GridControl, { grid, mount }),
-            key && h("revo-grid", { id: "outer", key }),
+            key && h('revo-grid', { id: 'outer', key }),
             h(
               GridControlsProvider,
               null,
-              h(Probe, { id: "inner" }),
-              h("revo-grid", { id: "inner" }),
+              h(Probe, { id: 'inner' }),
+              h('revo-grid', { id: 'inner' }),
             ),
           ),
         ),
@@ -53,16 +52,16 @@ test("scope lifecycle, nested ownership and explicit overrides", async () => {
     });
   try {
     await render(1);
-    const first = host.querySelector("#outer");
-    const inner = host.querySelector("#inner");
-    assert.equal(observed.get("outer"), null);
+    const first = host.querySelector('#outer');
+    const inner = host.querySelector('#inner');
+    assert.equal(observed.get('outer'), null);
     assert.equal(mounts.length, 0);
     await act(async () => inner.initialize());
-    await until(() => assert.equal(observed.get("inner"), inner), flush);
-    assert.equal(observed.get("outer"), null);
+    await until(() => assert.equal(observed.get('inner'), inner), flush);
+    assert.equal(observed.get('outer'), null);
     await act(async () => first.initialize());
     await until(() => assert.deepEqual(mounts, [first]), flush);
-    assert.equal(observed.get("outer"), first);
+    assert.equal(observed.get('outer'), first);
     await render(1, first);
     assert.deepEqual(mounts, [first]);
     await render(1, null);
@@ -70,15 +69,15 @@ test("scope lifecycle, nested ownership and explicit overrides", async () => {
     await render(1);
     await until(() => assert.deepEqual(mounts, [first, first]), flush);
     await render(2);
-    const second = host.querySelector("#outer");
+    const second = host.querySelector('#outer');
     assert.notEqual(second, first);
-    await until(() => assert.equal(observed.get("outer"), null), flush);
+    await until(() => assert.equal(observed.get('outer'), null), flush);
     await act(async () => second.initialize());
     await until(() => assert.equal(mounts.at(-1), second), flush);
     await render(null);
-    await until(() => assert.equal(observed.get("outer"), null), flush);
+    await until(() => assert.equal(observed.get('outer'), null), flush);
     assert.deepEqual(releases, [first, first, second]);
-    assert.equal(observed.get("inner"), inner);
+    assert.equal(observed.get('inner'), inner);
   } finally {
     await act(async () => root.unmount());
     host.remove();
