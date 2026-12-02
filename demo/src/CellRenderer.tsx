@@ -6,13 +6,15 @@ import type { ColumnDataSchemaModel } from '@revolist/react-datagrid';
  */
 export const Cell = ({ model, prop, value }: ColumnDataSchemaModel) => {
   const [isRed, setIsRed] = useState(false);
-  
+
   return (
-    <div 
+    <div
       onClick={() => setIsRed(true)}
       style={{ backgroundColor: isRed ? 'red' : 'transparent' }}
     >
-      <strong title={prop?.toString()} data-value-from-model={model[prop]}>{value}</strong>
+      <strong title={prop?.toString()} data-value-from-model={model[prop]}>
+        {value}
+      </strong>
     </div>
   );
 };

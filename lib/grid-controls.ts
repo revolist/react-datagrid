@@ -5,10 +5,10 @@ import {
   useEffect,
   useRef,
   useState,
-} from "react";
-import type { ReactNode } from "react";
-import { mountGridControl, observeScopedGrid } from "@revolist/revogrid";
-import type { GridControlMount } from "@revolist/revogrid";
+} from 'react';
+import type { ReactNode } from 'react';
+import { mountGridControl, observeScopedGrid } from '@revolist/revogrid';
+import type { GridControlMount } from '@revolist/revogrid';
 
 const GridContext = createContext<HTMLRevoGridElement | null>(null);
 /** Read the ready grid in the nearest provider, or null when unavailable. */
@@ -28,11 +28,11 @@ export function GridControlsProvider({ children }: { children?: ReactNode }) {
     GridContext.Provider,
     { value: grid },
     createElement(
-      "div",
+      'div',
       {
         ref: host,
-        "data-rv-grid-controls-scope": "",
-        style: { display: "contents" },
+        'data-rv-grid-controls-scope': '',
+        style: { display: 'contents' },
       },
       children,
     ),
@@ -54,6 +54,6 @@ export function GridControl({
       return mountGridControl(host.current, current, mount);
     }
   }, [current, mount]);
-  return createElement("div", { ref: host });
+  return createElement('div', { ref: host });
 }
-export type { GridControlMount } from "@revolist/revogrid";
+export type { GridControlMount } from '@revolist/revogrid';

@@ -7,7 +7,9 @@ import { type EditorType, EditorAdapter } from './editor.adapter';
  * This function creates editor constructor by wrapping it with EditorAdapter
  * which is responsible for connecting editor with grid.
  */
-export const Editor = (EditorComponent: ComponentType<EditorType>): EditorCtr => {
+export const Editor = (
+  EditorComponent: ComponentType<EditorType>,
+): EditorCtr => {
   /**
    * Editor constructor wrapper
    * @param column column data to which editor is bound
@@ -20,7 +22,6 @@ export const Editor = (EditorComponent: ComponentType<EditorType>): EditorCtr =>
     save: (value: any, preventFocus?: boolean) => void,
     close: (focusNext?: boolean) => void,
   ) {
-    return (new EditorAdapter(EditorComponent, column, save, close));
+    return new EditorAdapter(EditorComponent, column, save, close);
   };
 };
-
